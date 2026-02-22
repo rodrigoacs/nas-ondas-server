@@ -11,10 +11,17 @@ const app = express()
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
+
+const corsOptions = {
+  origin: ['https://www.nasondas.org', 'https://nasondas.org'],
+  methods: ['GET', 'POST'],
+  optionsSuccessStatus: 200
+};
+
 app.use(express.static(path.join(__dirname)))
 
 app.use(bodyParser.json())
-app.use(cors())
+app.use(cors(corsOptions))
 
 app.post('/login', async (req, res) => {
   const { username, password } = req.body
